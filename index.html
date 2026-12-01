@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <title>Coaster Lab — Roller Coaster Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Coaster Lab home">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>COASTER<span class="brand-light">LAB</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="stage-pill"><span class="status-dot"></span> STAGE 07 · RIDE FEEDBACK</span>
+          <span class="avatar" aria-label="Guest profile">G</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">YOUR LITTLE THEME PARK</p>
+            <h1 id="page-title">Roller Coaster Designer</h1>
+            <p class="page-subtitle">Shape a track, then see what the ride feels like.</p>
+          </div>
+          <div class="view-switcher" role="tablist" aria-label="Mockup screen">
+            <button class="view-tab is-active" id="editor-tab" role="tab" aria-selected="true" aria-controls="editor-screen" data-screen="editor">
+              <span aria-hidden="true">✎</span> Track editor
+            </button>
+            <button class="view-tab" id="ride-tab" role="tab" aria-selected="false" aria-controls="ride-screen" data-screen="ride">
+              <span aria-hidden="true">▶</span> Ride view
+            </button>
+          </div>
+        </section>
+
+        <section class="screen" id="editor-screen" role="tabpanel" aria-labelledby="editor-tab">
+          <div class="screen-title-row">
+            <div>
+              <p class="eyebrow">DESIGN MODE</p>
+              <h2>Shape your track</h2>
+            </div>
+          </div>
+
+          <div class="editor-grid">
+            <section class="track-card" aria-label="Track canvas mockup">
+              <div class="card-toolbar">
+                <span class="canvas-label"><span class="canvas-dot"></span> TRACK CANVAS</span>
+                <span class="canvas-hint">Drag points to shape your ride</span>
+                <button class="icon-button" type="button" aria-label="Canvas options" disabled>···</button>
+              </div>
+              <section class="metrics-grid editor-metrics" aria-label="Current ride measurements">
+                <article class="metric-card speed-card">
+                  <div class="metric-heading"><span class="metric-icon speed-icon" aria-hidden="true">↗</span><span>VELOCITY</span></div>
+                  <div class="metric-value"><span data-readout="velocity">—</span> <span>mph</span></div>
+                  <p class="metric-caption">Along the track</p>
+                </article>
+                <article class="metric-card force-card">
+                  <div class="metric-heading"><span class="metric-icon force-icon" aria-hidden="true">✳</span><span>RIDER G-FORCE</span></div>
+                  <div class="metric-value"><span data-readout="g-force">—</span> <span>g</span></div>
+                  <p class="metric-caption">Vertical load</p>
+                </article>
+                <article class="metric-card energy-card">
+                  <div class="metric-heading"><span class="metric-icon energy-icon" aria-hidden="true">⌁</span><span>TOTAL POTENTIAL ENERGY</span></div>
+                  <div class="metric-value"><span data-readout="potential-energy">—</span> <span>kJ</span></div>
+                  <p class="metric-caption">Rider <span data-readout="rider-mass">75</span> kg · total <span data-readout="total-mass">300</span> kg · above track low point</p>
+                </article>
+                <article class="metric-card ideal-card">
+                  <div class="metric-heading"><span class="metric-icon ideal-icon" aria-hidden="true">≈</span><span>IDEAL SPEED</span></div>
+                  <div class="metric-value"><span data-readout="ideal-speed">—</span> <span>mph</span></div>
+                  <p class="metric-caption">Frictionless reference</p>
+                </article>
+              </section>
+              <div class="track-canvas">
+                <div class="canvas-axis axis-x"><span>START</span><span>FINISH</span></div>
+                <svg class="track-art editor-track-art" id="editor-track" viewBox="0 0 1000 470" role="group" aria-labelledby="track-title track-desc">
+                  <title id="track-title">Example roller-coaster track</title>
+                  <desc id="track-desc">Select and drag the control points to shape hills and valleys. Use the arrow keys to move a selected point.</desc>
+                  <defs>
+                    <linearGradient id="track-fill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#b6e3d2" stop-opacity=".48"></stop>
+                      <stop offset="1" stop-color="#b6e3d2" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path class="hill-fill" id="editor-fill"></path>
+                  <path class="track-support" id="editor-support"></path>
+                  <path class="track-rail" id="editor-rail"></path>
+                  <g class="track-ties" id="editor-ties"></g>
+                  <g id="editor-control-points"></g>
+                  <g class="cart-illustration" id="editor-cart">
+                    <rect x="0" y="12" width="48" height="26" rx="8"></rect>
+                    <circle cx="12" cy="42" r="5"></circle><circle cx="37" cy="42" r="5"></circle>
+                    <circle class="rider-head" cx="25" cy="2" r="7"></circle>
+                    <path class="rider-body" d="M25 10v12m0-7-9 7m9-7 9 6m-9 1-7 10m7-10 8 9"></path>
+                  </g>
+                  <g class="finish-flag" id="editor-finish">
+                    <path d="M0 0v-48" class="flag-pole"></path>
+                    <path d="M2-47h48l-10 12 10 12H2z" class="flag-cloth"></path>
+                  </g>
+                </svg>
+                <div class="canvas-legend">
+                  <span><i class="legend-dot start-dot"></i> Start point</span>
+                  <span><i class="legend-dot control-dot"></i> Control point</span>
+                  <span><i class="legend-flag">⚑</i> Finish line</span>
+                </div>
+              </div>
+              <div class="canvas-footer">
+                <span><span class="tiny-check" id="track-status-icon">✓</span><span id="track-validation" role="status" aria-live="polite">Track ready · 5 control points</span></span>
+                <span>WORLD: 0–100 m × 0–45 m</span>
+              </div>
+            </section>
+
+            <aside class="editor-sidebar">
+              <section class="tool-card">
+                <div class="tool-card-heading">
+                  <span class="tool-icon" aria-hidden="true">⌁</span>
+                  <div><p class="eyebrow">TRACK TOOLS</p><h3>Edit your layout</h3></div>
+                </div>
+                <p class="tool-description">The start and finish stay fixed. Shape the track with its control points.</p>
+                <div class="button-row">
+                  <button class="secondary-button" id="add-point" type="button"><span aria-hidden="true">＋</span> Add point</button>
+                  <button class="secondary-button" id="remove-point" type="button"><span aria-hidden="true">−</span> Remove</button>
+                </div>
+                <div class="rider-mass-control">
+                  <div class="rider-mass-heading">
+                    <label for="rider-mass">RIDER MASS</label>
+                    <output id="rider-mass-value" for="rider-mass" aria-live="polite">75 kg</output>
+                  </div>
+                  <input id="rider-mass" type="range" min="20" max="200" step="1" value="75" aria-describedby="rider-mass-note">
+                  <div class="rider-mass-range" aria-hidden="true"><span>20 kg</span><span>200 kg</span></div>
+                  <p id="rider-mass-note">Reset a run to change mass. With a 225 kg cart, rider mass changes potential energy, not ideal speed or G-force in g.</p>
+                </div>
+                <div class="selected-point">
+                  <span class="selection-indicator"></span>
+                  <span>Selected point</span>
+                  <strong id="selected-point-name">Start</strong>
+                </div>
+                <div class="instruction-box">
+                  <span class="instruction-icon" aria-hidden="true">i</span>
+                  <p>Select and drag the control points to shape hills and valleys. Start and finish points stay fixed; the other points stay in order along the track.</p>
+                </div>
+                <button class="primary-button" id="preview-ride" type="button">
+                  Start ride <span aria-hidden="true">→</span>
+                </button>
+                <p class="mockup-note">Keep predicted G-force between −1 g and +4 g. An uphill start uses a powered 5 m/s lift and a 3 m/s push at the first crest.</p>
+                <button class="secondary-button new-track-button" id="new-track" type="button"><span aria-hidden="true">↻</span> Start over</button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="ride-screen" role="tabpanel" aria-labelledby="ride-tab" hidden>
+          <div class="screen-title-row ride-title-row">
+            <div>
+              <p class="eyebrow">RIDE MODE <span class="live-dot"></span> PREVIEW</p>
+              <h2>Your ride, at a glance</h2>
+            </div>
+            <button class="secondary-button back-button" id="back-to-editor" type="button"><span aria-hidden="true">←</span> Back to editor</button>
+          </div>
+
+          <div class="ride-grid">
+            <section class="track-card ride-track-card" aria-label="Ride track preview">
+              <div class="card-toolbar">
+                <span class="canvas-label"><span class="canvas-dot"></span> TRACK VIEW</span>
+                <span class="canvas-hint">Cart position appears here during a ride</span>
+                <span class="ride-status-pill">READY</span>
+              </div>
+              <div class="track-canvas ride-canvas">
+                <button class="secondary-button track-edit-button" id="edit-current-track" type="button"><span aria-hidden="true">✎</span> Edit current track</button>
+                <svg class="track-art ride-track-art" id="ride-track" viewBox="0 0 1000 470" role="img" aria-labelledby="ride-track-title ride-track-desc">
+                  <title id="ride-track-title">Ride screen track preview</title>
+                  <desc id="ride-track-desc">The cart follows this track under gravity with rolling resistance and air drag after lift release.</desc>
+                  <defs>
+                    <linearGradient id="ride-track-fill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#b6e3d2" stop-opacity=".48"></stop>
+                      <stop offset="1" stop-color="#b6e3d2" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path class="hill-fill" id="ride-fill"></path>
+                  <path class="track-support" id="ride-support"></path>
+                  <path class="track-rail" id="ride-rail"></path>
+                  <g class="cart-illustration" id="ride-cart">
+                    <rect x="0" y="12" width="48" height="26" rx="8"></rect>
+                    <circle cx="12" cy="42" r="5"></circle><circle cx="37" cy="42" r="5"></circle>
+                    <circle class="rider-head" cx="25" cy="2" r="7"></circle>
+                    <path class="rider-body" d="M25 10v12m0-7-9 7m9-7 9 6m-9 1-7 10m7-10 8 9"></path>
+                  </g>
+                  <g class="finish-flag" id="ride-finish">
+                    <path d="M0 0v-48" class="flag-pole"></path>
+                    <path d="M2-47h48l-10 12 10 12H2z" class="flag-cloth"></path>
+                  </g>
+                  <g class="failure-marker" id="ride-failure-marker" aria-label="G-force failure location">
+                    <circle r="18"></circle>
+                    <path d="M0-9v11m0 5v1"></path>
+                  </g>
+                  <g class="completion-marker" id="ride-completion-marker" aria-label="Ride completion location">
+                    <circle r="18"></circle>
+                    <path d="M-8 0l5 5L8-7"></path>
+                  </g>
+                  <g class="rollback-marker" id="ride-rollback-marker" aria-label="Rollback location">
+                    <circle r="18"></circle>
+                    <path d="M-7-7L7 7M7-7L-7 7"></path>
+                  </g>
+                </svg>
+                <div class="track-position-label"><span class="position-pulse"></span><span id="ride-position-label">READY AT START</span></div>
+              </div>
+            </section>
+            <div class="ride-data-panel">
+              <section class="metrics-grid" aria-label="Ride measurements">
+                <article class="metric-card speed-card">
+                  <div class="metric-heading"><span class="metric-icon speed-icon" aria-hidden="true">↗</span><span>VELOCITY</span></div>
+                  <div class="metric-value"><span data-readout="velocity">—</span> <span>mph</span></div>
+                  <p class="metric-caption"><span class="metric-dot mint"></span> Along the track</p>
+                </article>
+                <article class="metric-card force-card">
+                  <div class="metric-heading"><span class="metric-icon force-icon" aria-hidden="true">✳</span><span>RIDER G-FORCE</span></div>
+                  <div class="metric-value"><span data-readout="g-force">—</span> <span>g</span></div>
+                  <p class="metric-caption"><span class="metric-dot coral"></span> Vertical load</p>
+                </article>
+                <article class="metric-card energy-card">
+                  <div class="metric-heading"><span class="metric-icon energy-icon" aria-hidden="true">⌁</span><span>TOTAL POTENTIAL ENERGY</span></div>
+                  <div class="metric-value"><span data-readout="potential-energy">—</span> <span>kJ</span></div>
+                  <p class="metric-caption">Rider <span data-readout="rider-mass">75</span> kg · total <span data-readout="total-mass">300</span> kg · above track low point</p>
+                </article>
+                <article class="metric-card ideal-card">
+                  <div class="metric-heading"><span class="metric-icon ideal-icon" aria-hidden="true">≈</span><span>IDEAL SPEED</span></div>
+                  <div class="metric-value"><span data-readout="ideal-speed">—</span> <span>mph</span></div>
+                  <p class="metric-caption">Frictionless reference</p>
+                </article>
+              </section>
+              <section class="chart-card" aria-label="Ride speed and G-force charts">
+                <div class="chart-heading">
+                  <div><p class="eyebrow">RIDE DATA</p><h3>Ride measurements</h3></div>
+                  <span class="chart-axis-note">Along track</span>
+                </div>
+                <div class="ride-plots" id="ride-plots">
+                  <section class="ride-plot" aria-label="Speed plot">
+                    <div class="plot-title"><h4>Speed</h4><span>mph</span></div>
+                    <svg class="ride-chart" id="speed-chart" viewBox="0 0 520 132" role="img" aria-label="Speed in miles per hour by distance along the track">
+                      <path class="chart-gridline" d="M42 14H500M42 54H500M42 94H500"></path>
+                      <path class="chart-axis" d="M42 14V94H500"></path>
+                      <text class="chart-tick" id="speed-axis-top" x="36" y="17" text-anchor="end">5</text>
+                      <text class="chart-tick" id="speed-axis-middle" x="36" y="57" text-anchor="end">2.5</text>
+                      <text class="chart-tick" x="36" y="97" text-anchor="end">0</text>
+                      <text class="chart-endpoint" x="42" y="122">START</text>
+                      <text class="chart-endpoint" x="500" y="122" text-anchor="end">FINISH</text>
+                      <path class="chart-series speed-series" id="speed-chart-path"></path>
+                      <g class="chart-position-indicator" id="speed-chart-cursor">
+                        <line x1="42" y1="14" x2="42" y2="94"></line>
+                        <circle cx="42" cy="94" r="4"></circle>
+                      </g>
+                    </svg>
+                  </section>
+                  <section class="ride-plot" aria-label="G-force plot">
+                    <div class="plot-title"><h4>Rider G-force</h4><span>g</span></div>
+                    <svg class="ride-chart" id="g-force-chart" viewBox="0 0 520 132" role="img" aria-label="Rider G-force in g by distance along the track">
+                      <path class="chart-gridline" d="M42 14H500M42 54H500M42 94H500"></path>
+                      <path class="chart-axis" d="M42 14V94H500"></path>
+                      <text class="chart-tick" x="36" y="17" text-anchor="end">4</text>
+                      <text class="chart-tick" x="36" y="57" text-anchor="end">1.5</text>
+                      <text class="chart-tick" x="36" y="97" text-anchor="end">−1</text>
+                      <text class="chart-endpoint" x="42" y="122">START</text>
+                      <text class="chart-endpoint" x="500" y="122" text-anchor="end">FINISH</text>
+                      <path class="chart-series force-series" id="g-force-chart-path"></path>
+                      <g class="chart-position-indicator" id="g-force-chart-cursor">
+                        <line x1="42" y1="14" x2="42" y2="94"></line>
+                        <circle cx="42" cy="54" r="4"></circle>
+                      </g>
+                    </svg>
+                  </section>
+                  <div class="chart-overlay" id="chart-overlay">Start a ride to see live plots.</div>
+                </div>
+                <div class="chart-footer"><span>Distance along track (m)</span><span id="chart-current-position">Cart position: — m</span></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="rollback-notice" id="rollback-notice" role="status" aria-live="polite" hidden>
+            <strong>The cart rolled backward</strong>
+            <p>It did not have enough velocity to clear the next hill. Raise the starting point to increase the drop, or lower the next crest so the cart can reach it.</p>
+          </div>
+
+          <div class="ride-footer">
+            <div class="ride-controls">
+              <button class="secondary-button" id="toggle-ride" type="button" disabled>Ⅱ <span>Pause</span></button>
+              <button class="secondary-button" id="reset-ride" type="button" disabled>↻ <span>Reset</span></button>
+              <span class="mockup-note" id="ride-control-hint">Start your ride to begin.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="page-footer"><span>COASTER LAB</span><span>A little physics. A lot of fun.</span><span>STAGE 07 RIDE FEEDBACK</span></footer>
+    </div>
+  </body>
+</html>
