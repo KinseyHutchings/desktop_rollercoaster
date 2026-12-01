@@ -73,3 +73,7 @@
 - Asked: Remove the speed trails and simply make the cart travel faster as velocity increases and slower as it decreases.
 - Changed: Removed the decorative trails and updated `spec.md` to require direct velocity-based cart movement without speed effects. The existing simulation advances track distance using average velocity over elapsed time.
 - Worked: Yes; measured 2, 10, and 20 m/s over equal 0.25 s intervals, producing 1.804, 9.026, and 18.021 px of travel, with no motion-trail Canvas items.
+
+- Asked: Add the changes made and future changes to the end of the prompts log.
+- Changed: Appended this request at the end of `prompts.md`; future changes will be logged as they are made.
+- Worked: Yes; this request is now recorded at the end of the log.
