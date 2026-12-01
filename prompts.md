@@ -81,3 +81,11 @@
 - Asked: Append the three earlier requests to the end of `prompts.md` in the same format, and append future changes there too.
 - Changed: Added the three earlier requests to the end of the log and recorded this request.
 - Worked: Yes; all four requests are recorded at the end, and future changes will be appended there.
+
+- Asked: Create feature-by-feature commits for the prompts in this log, grouped into the spec, first working version, validated version, and later features, without removing code.
+- Changed: Inspected the Git history and found that the root commit already contains the complete 1,192-line application; no intermediate source snapshots or feature-specific code commits are available. No history was rewritten to avoid fabricating code changes.
+- Worked: Not yet; reliable feature-level commits require the historical source versions or patches. Estimated manual reconstruction and verification effort: 4–8 hours.
+
+- Asked: Estimate how long it would take to add a new branch with commits for each prompt.
+- Changed: Estimated that creating the branch itself takes seconds, while manually reconstructing and verifying feature-by-feature code commits would take about 4–8 hours.
+- Worked: Yes; the estimate and limitation from the missing historical source snapshots are recorded.
