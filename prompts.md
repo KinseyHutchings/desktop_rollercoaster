@@ -1,5 +1,10 @@
 # Request log
 
+## 2026-12-01
+- Asked: Write a short README.md describing the app, packages to install, and startup command.
+- Changed: Added `README.md` with a brief app overview, Python/Tkinter requirement, Pillow installation command, and `python3 main.py` startup command.
+- Worked: Yes; details match `main.py` and `requirements.txt`.
+
 ## 2026-11-30
 - Asked: Update `spec.md` to describe a Python desktop app using Tkinter; don't build anything.
 - Changed: Updated `spec.md` with the Python/Tkinter desktop target, resizable window and Canvas UI, and desktop-specific build-stage wording. No application code was built.
