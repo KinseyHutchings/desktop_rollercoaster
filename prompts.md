@@ -1,14 +1,5 @@
 # Request log
 
-## 2026-12-01
-- Asked: Write a short README.md describing the app, packages to install, and startup command.
-- Changed: Added `README.md` with a brief app overview, Python/Tkinter requirement, Pillow installation command, and `python3 main.py` startup command.
-- Worked: Yes; details match `main.py` and `requirements.txt`.
-
-- Asked: Add the requests made in this chat to `prompts.md` using the existing Asked/Changed/Worked format.
-- Changed: Confirmed the README request was already recorded and added this request in the same format.
-- Worked: Yes; both requests from this chat are now logged.
-
 ## 2026-11-30
 - Asked: Update `spec.md` to describe a Python desktop app using Tkinter; don't build anything.
 - Changed: Updated `spec.md` with the Python/Tkinter desktop target, resizable window and Canvas UI, and desktop-specific build-stage wording. No application code was built.
@@ -74,6 +65,19 @@
 - Changed: Removed the decorative trails and updated `spec.md` to require direct velocity-based cart movement without speed effects. The existing simulation advances track distance using average velocity over elapsed time.
 - Worked: Yes; measured 2, 10, and 20 m/s over equal 0.25 s intervals, producing 1.804, 9.026, and 18.021 px of travel, with no motion-trail Canvas items.
 
-- Asked: Add the changes made and future changes to the end of the prompts log.
-- Changed: Appended this request at the end of `prompts.md`; future changes will be logged as they are made.
-- Worked: Yes; this request is now recorded at the end of the log.
+## 2026-12-01
+- Asked: Write a short README.md describing what the app does, which packages to install, and the command to start it.
+- Changed: Added `README.md` describing the coaster designer, Python/Tkinter requirement, Pillow installation, and `python3 main.py` startup command.
+- Worked: Yes; the README reflects the app and its declared dependency.
+
+- Asked: Add the requests made in this chat to `prompts.md` in an Asked/Changed/Worked format.
+- Changed: Added a request-log entry using the existing format.
+- Worked: Yes; the README request and this request were recorded.
+
+- Asked: Add changes made and future changes to the end of the prompts log.
+- Changed: Added a log entry at the end and established appending future changes as they are made.
+- Worked: Yes; this request is recorded, and subsequent changes will be logged at the end.
+
+- Asked: Append the three earlier requests to the end of `prompts.md` in the same format, and append future changes there too.
+- Changed: Added the three earlier requests to the end of the log and recorded this request.
+- Worked: Yes; all four requests are recorded at the end, and future changes will be appended there.
